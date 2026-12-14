@@ -1,0 +1,25 @@
+# Day 27 · ngưỡng đã chọn từ phân bố track_health_01..04.csv (41 track trên 4 sequence).
+# Nhánh C: giữ nguyên calib_deg=0.5, tinh chỉnh 6 luật có sẵn và bổ sung 6 luật nâng cao.
+calib_deg: 0.5          # tiêu chí lô, không đổi (≈ 8.73 px tại tâm ảnh với fx = 1000 px)
+calib_min_frames: 3     # lý do: Trên seq02 sạch, độ lệch thoáng chỉ xuất hiện 1–2 frame (tối đa 4.1 px / 0.24°); lỗi thật cam03 seq01 kéo dài 12 frame (f8–19) và đồng bộ cam05 seq03 kéo dài ≥10 frame nên 3 frame liên tiếp chặn hoàn toàn nhiễu đơn frame.
+moving_px: 6.0          # lý do: Trên seq02 sạch và 11/12 camera không lệch đồng bộ, chênh lệch moving-static cực đại là 4.48 px (seq02 cam03 f1, đơn frame) và trung vị ≤ 1.45 px; còn seq03 cam05 lệch đồng bộ có trung vị gap 9.7 px (f0–9, đỉnh 13.8 px), nên 6.0 px tách gọn hai nhóm.
+moving_speed_ms: 1.0    # lý do: Phân bố speed_ms 41 track tách hai cụm rõ rệt: 25 track xe đỗ/ghost có speed_ms ≤ 0.75 m/s (0.00–0.75) và 16 track xe chạy có speed_ms ≥ 6.77 m/s (6.77–13.36); chọn 1.0 m/s nằm gọn trong khoảng trống.
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0000, 2 track bị tráo ID (seq03 tid 4, 6) có size_cv = 0.0208–0.0210, chỉ 1 track size drift thật (seq01 tid 3) có size_cv = 0.1111 (nhảy +25%); chọn 0.05 (2*size_cv = 10%) bắt đúng size drift mà không trùng nhãn sang lỗi đổi ID.
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg = 0.0°, duy nhất seq03 tid 2 nhảy 180.0° (f5->6 và f9->10); chọn 120° nằm an toàn giữa 0° và 180° để bắt lật hướng mà không báo giả khi xe đổi hướng thật.
+v_max_car_ms: 50        # lý do: Tốc độ liên frame của 39/41 track bình thường ≤ 14.07 m/s (trung vị ≤ 13.36 m/s), còn cặp đổi ID seq03 tid 4 và 6 nhảy lên 84.46 và 84.44 m/s (f11->12); đặt 50 m/s (180 km/h) nằm giữa khoảng trống lớn 14.1–84.4 m/s.
+no_support_frames: 3    # lý do: 40/41 track thật có 336–735 điểm LiDAR mỗi frame, duy nhất box ma seq04 tid 90 có 0 điểm suốt 8 frame liên tiếp (f4–11); yêu cầu ≥ 3 frame tránh báo giả khi che khuất thoáng 1–2 frame.
+min_points: 10          # lý do: Mọi cuboid có vật thể thật đều chứa ≥ 336 điểm LiDAR; ngưỡng 10 điểm tách biệt hoàn toàn với box ma 0 điểm và vẫn chịu được xe xa bị thưa điểm.
+match_gate_px: 120      # lý do: Đủ rộng để bắt độ lệch calibration (18–22 px) và lệch đồng bộ gần camera (60–108 px trên seq03 cam05) mà không ghép nhầm box ma ở xa 148–158 px (seq04 tid 90).
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+
+# Ngưỡng bổ sung cho Nhánh B & C (6 luật tự viết trong scripts/fusion_checks_l2.py)
+cusum_mu0_px: 2.3       # lý do: Trung bình độ lệch nền trên 60 cặp frame×camera của seq02 sạch là 2.27 px (độ lệch chuẩn 0.75 px).
+cusum_k_px: 3.2         # lý do: Đặt k = (8.73 - 2.27)/2 ≈ 3.2 px (nửa bước nhảy tiêu chí 0.5°), giữ tích lũy CUSUM ≈ 0 trên mọi camera bình thường.
+cusum_h_px: 12.0        # lý do: Mọi camera không lỗi calib có CUSUM max ≤ 1.1 px, còn seq01 cam03 nhảy lên 14.8 px ngay tại frame 8 (đỉnh 164.7 px).
+sync_slope_min: 0.5     # lý do: 11/12 camera không lỗi đồng bộ có hệ số dốc hồi quy a ∈ [-0.13, +0.11] px/(m/s), duy nhất seq03 cam05 có a = +1.98 px/(m/s).
+min_lidar_fill: 0.85    # lý do: Mọi track sạch có tỉ lệ phủ LiDAR dọc trục L/W ≥ 0.999; seq01 tid 3 (f10–19) tụt còn 0.800 và seq04 tid 5 tụt còn 0.502.
+min_iou_2d3d: 0.70      # lý do: Mọi track sạch có trung vị IoU 2D–3D liên camera ≥ 0.85; seq04 tid 5 đạt 0.62 và ghost tid 90 đạt 0.04.
+a_max_car_ms2: 40.0     # lý do: Gia tốc nhiễu tối đa trên track sạch là 20.1 m/s² (nhiễu tâm ~0.05 m ở 10 Hz), còn đổi ID seq03 tid 4 & 6 đạt 838–841 m/s².
+max_ground_dev_m: 0.30  # lý do: Độ lệch đáy cuboid (z - h/2) so với mặt đất trung vị của toàn bộ 41 track ≤ 0.11 m; ngưỡng 0.30 m bắt hộp lơ lửng/lún trên tập kiểm tra.
+
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, cusum_calib, sync_regression, lidar_extent, iou_2d_3d, accel_jump, ground_float]

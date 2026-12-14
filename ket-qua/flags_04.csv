@@ -1,0 +1,6 @@
+seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
+sequence_04,label,,5,0,19,size_plausible,l=9.50 w=1.77 h=1.50,yes,yes
+sequence_04,support,,90,4,11,no_support,< 10 pts,yes,yes
+sequence_04,label,,5,0,19,lidar_extent,fill=0.50 < 0.85,yes,yes
+sequence_04,label,,5,0,19,iou_2d_3d,median_iou=0.63,yes,yes
+sequence_04,label,,90,4,11,iou_2d_3d,median_iou=0.04,yes,yes
