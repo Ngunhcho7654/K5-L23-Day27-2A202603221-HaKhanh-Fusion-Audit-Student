@@ -1,0 +1,11 @@
+priority,seq,frame,track_id,cam,purpose
+100,sequence_01,8,2,cam03,Xác nhận onset calib f8 trên xe đỗ
+98,sequence_03,1,10,cam05,Xác nhận đồng bộ trên xe chạy lệch mạnh nhất (71.1 px)
+95,sequence_01,8,7,cam03,So xe chạy tại f8 tách calib vs đồng bộ
+92,sequence_03,1,5,cam05,Đối chiếu xe đỗ cùng frame (1.2 px) tách calib
+90,sequence_01,10,3,cam01,Xác nhận size_drift (LBL)
+90,sequence_03,6,2,cam01,Xác nhận yaw_flip (LBL)
+90,sequence_03,12,4,cam01,Xác nhận id_swap (LBL)
+90,sequence_03,12,6,cam01,Xác nhận id_swap (LBL)
+90,sequence_04,0,5,cam01,Xác nhận size_plausible (LBL)
+90,sequence_04,4,90,cam01,Xác nhận ghost / no_support (MDL)

@@ -1,0 +1,241 @@
+{
+  "sequences": [
+    "sequence_01",
+    "sequence_02",
+    "sequence_03",
+    "sequence_04"
+  ],
+  "total_flags": 16,
+  "router_recommended_views": 10,
+  "auto_fixes": [
+    {
+      "seq": "sequence_01",
+      "track_id": 3,
+      "frames": "10-19",
+      "fault": "size_drift (LBL)",
+      "action": "Khóa kích thước l=5.44 m -> 4.35 m (trung vị 3 frame đầu)"
+    },
+    {
+      "seq": "sequence_03",
+      "track_id": 2,
+      "frames": "6-9",
+      "fault": "yaw_flip (LBL)",
+      "action": "Cộng/trừ 180 deg cho yaw để khôi phục hướng liên tục với f5 và f10"
+    },
+    {
+      "seq": "sequence_03",
+      "track_id": 4,
+      "frames": "12-19",
+      "fault": "id_swap (LBL)",
+      "action": "Kiểm tra và hoán đổi lại track_id sau bước nhảy 84 m/s tại f11->f12"
+    },
+    {
+      "seq": "sequence_03",
+      "track_id": 6,
+      "frames": "12-19",
+      "fault": "id_swap (LBL)",
+      "action": "Kiểm tra và hoán đổi lại track_id sau bước nhảy 84 m/s tại f11->f12"
+    },
+    {
+      "seq": "sequence_04",
+      "track_id": 5,
+      "frames": "0-19",
+      "fault": "size_plausible (LBL)",
+      "action": "Thu gọn chiều dài cuboid l=9.50 m -> ~4.77 m theo phạm vi điểm LiDAR"
+    },
+    {
+      "seq": "sequence_04",
+      "track_id": 90,
+      "frames": "4-11",
+      "fault": "ghost / no_support (MDL)",
+      "action": "Xóa cuboid ma (0 điểm LiDAR, không khớp detection 2D)"
+    }
+  ],
+  "camera_diagnostics": {
+    "sequence_01": {
+      "cam01": {
+        "onset": null,
+        "static_med": 2.41,
+        "moving_med": 2.01,
+        "slope": -0.005,
+        "intercept": 2.82,
+        "corr": -0.012,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam03": {
+        "onset": 8,
+        "static_med": 15.84,
+        "moving_med": 13.28,
+        "slope": -0.127,
+        "intercept": 13.21,
+        "corr": -0.073,
+        "diagnosis": "CALIBRATION (SNS)",
+        "calib_fix": {
+          "corr_deg": -0.9,
+          "before_px": 18.71,
+          "after_px": 2.24
+        },
+        "sync_fix": null
+      },
+      "cam05": {
+        "onset": null,
+        "static_med": 2.44,
+        "moving_med": 2.15,
+        "slope": 0.003,
+        "intercept": 2.71,
+        "corr": 0.01,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      }
+    },
+    "sequence_02": {
+      "cam01": {
+        "onset": null,
+        "static_med": 1.7,
+        "moving_med": 2.31,
+        "slope": 0.061,
+        "intercept": 2.1,
+        "corr": 0.18,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam03": {
+        "onset": null,
+        "static_med": 1.6,
+        "moving_med": 3.06,
+        "slope": 0.111,
+        "intercept": 2.06,
+        "corr": 0.251,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam05": {
+        "onset": null,
+        "static_med": 2.07,
+        "moving_med": 2.5,
+        "slope": 0.032,
+        "intercept": 2.5,
+        "corr": 0.099,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      }
+    },
+    "sequence_03": {
+      "cam01": {
+        "onset": null,
+        "static_med": 2.19,
+        "moving_med": 1.71,
+        "slope": -0.041,
+        "intercept": 2.81,
+        "corr": -0.092,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam03": {
+        "onset": null,
+        "static_med": 2.05,
+        "moving_med": 2.23,
+        "slope": 0.042,
+        "intercept": 2.16,
+        "corr": 0.138,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam05": {
+        "onset": null,
+        "static_med": 2.08,
+        "moving_med": 9.59,
+        "slope": 1.981,
+        "intercept": 1.28,
+        "corr": 0.494,
+        "diagnosis": "DONG_BO (SNS/PRC)",
+        "calib_fix": null,
+        "sync_fix": {
+          "dt_ms": 205.0,
+          "before_px": 9.69,
+          "after_px": 2.15
+        }
+      }
+    },
+    "sequence_04": {
+      "cam01": {
+        "onset": null,
+        "static_med": 2.58,
+        "moving_med": 2.09,
+        "slope": -0.084,
+        "intercept": 4.1,
+        "corr": -0.132,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam03": {
+        "onset": null,
+        "static_med": 1.79,
+        "moving_med": 2.92,
+        "slope": 0.089,
+        "intercept": 2.34,
+        "corr": 0.192,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      },
+      "cam05": {
+        "onset": null,
+        "static_med": 3.08,
+        "moving_med": 2.31,
+        "slope": -0.115,
+        "intercept": 4.03,
+        "corr": -0.267,
+        "diagnosis": "SACH",
+        "calib_fix": null,
+        "sync_fix": null
+      }
+    }
+  },
+  "stress_test": [
+    {
+      "planted_deg": 0.2,
+      "calib_step_recall": "0/3",
+      "cusum_recall": "0/3",
+      "onset_mae_frames": null,
+      "angle_est_mae_deg": 0.0
+    },
+    {
+      "planted_deg": 0.5,
+      "calib_step_recall": "3/3",
+      "cusum_recall": "3/3",
+      "onset_mae_frames": 0.0,
+      "angle_est_mae_deg": 0.0
+    },
+    {
+      "planted_deg": 0.6,
+      "calib_step_recall": "3/3",
+      "cusum_recall": "3/3",
+      "onset_mae_frames": 0.0,
+      "angle_est_mae_deg": 0.0
+    },
+    {
+      "planted_deg": 0.8,
+      "calib_step_recall": "3/3",
+      "cusum_recall": "3/3",
+      "onset_mae_frames": 0.0,
+      "angle_est_mae_deg": 0.0
+    },
+    {
+      "planted_deg": 1.0,
+      "calib_step_recall": "3/3",
+      "cusum_recall": "3/3",
+      "onset_mae_frames": 0.0,
+      "angle_est_mae_deg": 0.0
+    }
+  ]
+}
